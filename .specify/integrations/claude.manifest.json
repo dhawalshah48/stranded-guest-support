@@ -1,0 +1,16 @@
+{
+  "integration": "claude",
+  "version": "1.4.6.dev0",
+  "installed_at": "2026-12-01T15:00:30.294436+00:00",
+  "files": {
+    ".claude/skills/speckit-analyze/SKILL.md": "14b9890a7f6bfce2fdc95564efa91c26d2ee07c6eaf2ac861d62acce507087ed",
+    ".claude/skills/speckit-clarify/SKILL.md": "338f116aea9f87ffdd6648e140d8f011c0a699d2276330557656893445fda1ac",
+    ".claude/skills/speckit-constitution/SKILL.md": "f9dd0d68d1325fd016853a9464377772783470da1925eb4b74357f939018ef0f",
+    ".claude/skills/speckit-implement/SKILL.md": "cc3b9a30ac6fac7d0709f35ba33ff303d00b00572fea5087c3c6288cc6f19cac",
+    ".claude/skills/speckit-converge/SKILL.md": "a31485f66fa760b805ead3f0080bc04da8aa7d6980a21c34a31fefb5c8b8329b",
+    ".claude/skills/speckit-plan/SKILL.md": "cf36115e29c51719ef050cf2d5375c0783881516ae1a4c1e8898d8be8071d392",
+    ".claude/skills/speckit-checklist/SKILL.md": "71e304a0fc96b90ea8cc66a70f10be5eaf931dc409236196dd1093dbc6fdc98b",
+    ".claude/skills/speckit-specify/SKILL.md": "8e2a2911e731c04a8124b23d1cb10ce43b8964fc5573b3debaa3372f3f3c6d73",
+    ".claude/skills/speckit-tasks/SKILL.md": "6b07389f75b998e6b892e98dfdf31963ac7111ace9e488567ac5a40b4764443a"
+  }
+}
