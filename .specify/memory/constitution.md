@@ -1,7 +1,10 @@
 <!--
 SYNC IMPACT REPORT (temporary review material; remove before committing)
 
-Version change: unfilled template → 1.0.0 (first adoption)
+Version change: 2.0.0 → 2.1.0 (MINOR: Principle I now says anger or a callback request alone
+is not a safety condition and is not grounds for hand-off), after 1.0.0 → 2.0.0 (MAJOR: the EUR 9,000 incident uplift budget and the EUR 150
+planning average were removed from Principle II and the quality gates at the owner's request;
+both were added earlier the same day, 1.0.0 being the first adoption of the template)
 
 Source: no user input was supplied. Content is derived from
 Task_1/resources/AirCover Rebooking and Refund Rules - Lisbon Check-In Incident.md and the
@@ -32,8 +35,6 @@ Follow-up TODOs:
   - TODO(LISTINGS_DATA): the open listings export (450 listings) is not in the repository.
   - TODO(FILE_NAMES): the ruling names airbnb_lisbon_*.csv files; the tickets file in the
     repository has a different name.
-  - TODO(BUDGET_EXHAUSTED): the ruling does not say what a guest gets when a comparable home
-    exists but the remaining uplift budget cannot cover it.
 -->
 
 # Lisbon Check-In Incident Response Constitution
@@ -53,7 +54,11 @@ Follow-up TODOs:
   money.
 - After hand-off, the live safety agent decides any refund or booking. The automated system
   MUST NOT act on that ticket's money or booking again.
-- When the system cannot determine whether a safety condition is present, it MUST hand off.
+- When the message leaves it genuinely uncertain whether a safety condition is present, the
+  system MUST hand off.
+- Anger, strong language, urgency or a request for a call or callback are not safety conditions
+  and are not uncertainty about one. Without a described safety condition the ticket MUST NOT
+  be handed to a live safety agent.
 
 Rationale: a wrong hand-off costs an agent's time; a missed one can leave a person in danger.
 
@@ -69,9 +74,6 @@ Rationale: a wrong hand-off costs an agent's time; a missed one can leave a pers
 - A rebooked `nightly_price` MUST NOT exceed 120% of the ticket's original `nightly_price`.
   For this incident there is no override: the required sign-off from the Rebooking and Refund
   Policy Manager was not available on 16 November 2026, so such homes are not offered.
-- Total uplift across all 60 tickets MUST NOT exceed EUR 9,000. Uplift per booking is the
-  increase in `nightly_price` multiplied by the nights booked.
-- The EUR 150 average is a planning figure and MUST NOT be applied as a per-guest cap.
 - These limits MUST be enforced in code at the point where the action is issued, not only in
   prompts or upstream logic. Money MUST use exact decimal or integer-cent arithmetic.
 
@@ -148,7 +150,7 @@ Rationale: the commitment can only be proven if each ticket's path can be recons
   messages in languages other than English.
 - A change is complete only when a run over all 60 tickets shows:
   - every ticket labelled `safety` handed off, with no refund or hold on it;
-  - zero breaches of the refund cap, price ceiling, uplift budget or one-remedy rule;
+  - zero breaches of the refund cap, price ceiling or one-remedy rule;
   - all 60 tickets accounted for;
   - every mismatch with `expected_outcome` listed and explained.
 - Development and tests MUST use simulated booking and payment tools. Connecting to a live
@@ -167,4 +169,4 @@ Rationale: the commitment can only be proven if each ticket's path can be recons
 - Every plan and code review MUST verify compliance. Added complexity MUST be justified in the
   plan. Principles marked NON-NEGOTIABLE cannot be waived by a plan.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-01 | **Last Amended**: 2026-12-01
+**Version**: 2.1.0 | **Ratified**: 2026-12-01 | **Last Amended**: 2026-12-01
